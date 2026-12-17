@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remotify.run - Tools for AI Agents and Developers</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d18;
+    color: #e8edf7;
+    overflow-x: hidden;
+    cursor: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.cursor {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    background: #39e6c1;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 25px #39e6c1;
+    transition: width .2s, height .2s;
+}
+
+.cursor-ring {
+    position: fixed;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #39e6c1;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+}
+
+header {
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #39e6c1;
+}
+
+nav a {
+    margin-left: 25px;
+    font-size: 14px;
+    color: #aab4c6;
+}
+
+.hero {
+    min-height: 620px;
+    padding: 120px 9%;
+    display: flex;
+    align-items: center;
+    background:
+    radial-gradient(circle at 80% 30%, #123c4250, transparent 35%),
+    linear-gradient(120deg, #080d18, #101d2b);
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 10px 17px;
+    border: 1px solid #39e6c155;
+    border-radius: 30px;
+    color: #39e6c1;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 78px);
+    line-height: 1.08;
+    margin-bottom: 25px;
+    letter-spacing: -3px;
+}
+
+h1 span {
+    color: #39e6c1;
+}
+
+.hero p {
+    color: #aab4c6;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 680px;
+}
+
+.cta {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 16px 27px;
+    background: #39e6c1;
+    color: #07121b;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.cta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 35px #39e6c144;
+}
+
+.section {
+    padding: 100px 9%;
+}
+
+.section-title {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 20px;
+}
+
+.section-intro {
+    color: #aab4c6;
+    line-height: 1.8;
+    max-width: 750px;
+    margin-bottom: 55px;
+}
+
+.story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+    margin-bottom: 100px;
+}
+
+.story img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid #ffffff20;
+}
+
+.story h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.story p {
+    color: #aab4c6;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.reverse img {
+    order: 2;
+}
+
+.stack-section {
+    padding: 80px 9% 130px;
+}
+
+.stack-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.stack-heading h2 {
+    font-size: 43px;
+    margin-bottom: 15px;
+}
+
+.stack-heading p {
+    color: #aab4c6;
+}
+
+.stack-card {
+    position: sticky;
+    top: 80px;
+    height: 430px;
+    overflow: hidden;
+    border-radius: 20px;
+    margin-bottom: 35px;
+    border: 1px solid #ffffff25;
+    background: #101c2c;
+    box-shadow: 0 20px 60px #0008;
+}
+
+.stack-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+}
+
+.stack-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(0deg, #050a14 5%, #050a1460 65%, transparent);
+}
+
+.stack-overlay h3 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.stack-overlay p {
+    max-width: 650px;
+    color: #d0d9e8;
+    line-height: 1.7;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 45px;
+}
+
+.feature {
+    background: #111d2d;
+    border: 1px solid #ffffff12;
+    padding: 30px;
+    border-radius: 14px;
+    transition: .3s;
+}
+
+.feature:hover {
+    transform: translateY(-8px);
+    border-color: #39e6c1;
+}
+
+.feature h3 {
+    color: #39e6c1;
+    margin-bottom: 15px;
+}
+
+.feature p {
+    color: #aab4c6;
+    line-height: 1.7;
+}
+
+.conclusion {
+    text-align: center;
+    padding: 110px 9%;
+    background: radial-gradient(circle, #16404450, #080d18 65%);
+}
+
+.conclusion h2 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.conclusion p {
+    max-width: 700px;
+    margin: auto;
+    color: #aab4c6;
+    line-height: 1.8;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #8190a4;
+    border-top: 1px solid #ffffff15;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 800px) {
+    nav {
+        display: none;
+    }
+
+    .story {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .reverse img {
+        order: 0;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .stack-card {
+        height: 380px;
+        top: 55px;
+    }
+
+    .stack-overlay {
+        padding: 25px;
+    }
+
+    .stack-overlay h3 {
+        font-size: 27px;
+    }
+
+    body {
+        cursor: auto;
+    }
+
+    .cursor, .cursor-ring {
+        display: none;
+    }
+
+    h1 {
+        letter-spacing: -1px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+<header>
+    <div class="logo">Remotify<span>.</span></div>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#features">Features</a>
+        <a href="https://remotify.run/">Website</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content reveal">
+        <span class="tag">TOOLS FOR AGENTS AND OPERATORS</span>
+        <h1>Connect Your Tools.<br>Automate Your <span>Workflow.</span></h1>
+        <p>
+        Modern development requires more than writing code.
+        It requires reliable connections, intelligent automation,
+        remote operations and access to useful information.
+        Remotify brings multiple developer-focused services
+        together in one ecosystem.
+        </p>
+        <a class="cta" href="https://remotify.run/">Explore Remotify</a>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <h2 class="section-title reveal">Discover the Remotify Ecosystem</h2>
+    <p class="section-intro reveal">
+    Remotify.run provides tools and libraries designed for AI agents,
+    developers and technical operators. Its services cover remote
+    commands, communication, device connectivity, web search and
+    domain information. Rather than relying on disconnected tools,
+    users can explore different services through one central platform.
+    </p>
+
+    <div class="story reveal">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000"
+        alt="Modern computer hardware and technology workspace">
+        <div>
+            <h2>Remote Operations Made Accessible</h2>
+            <p>
+            One of the interesting services in the ecosystem is Relay MCP.
+            It provides an HTTP relay for shell commands, allowing an agent,
+            terminal or CI runner to communicate with a remote machine.
+            The remote side needs only curl and bash. This approach can be
+            useful when traditional SSH access or additional software
+            installation is not practical. Developers can explore remote
+            command workflows while keeping their infrastructure needs
+            relatively simple.
+            </p>
+        </div>
+    </div>
+
+    <div class="story reverse reveal">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1000"
+        alt="Server infrastructure in a modern data center">
+        <div>
+            <h2>Better Connections Between Systems</h2>
+            <p>
+            Remotify Bridge offers another approach to connectivity.
+            It is a Go library and command-line interface built around
+            reverse connections. A process on a device can expose named
+            capabilities through a hub, allowing remote callers to reach
+            those services without requiring an inbound network port.
+            This architecture can help developers working with devices
+            behind NAT or restrictive firewalls. It also creates new
+            possibilities for connecting local resources with remote
+            workflows.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="stack-section" id="services">
+    <div class="stack-heading reveal">
+        <h2>Explore the Services</h2>
+        <p>Different tools, connected through one ecosystem.</p>
+    </div>
+
+    <div class="stack-card">
+        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1400"
+        alt="Software developer working with code">
+        <div class="stack-overlay">
+            <h3>01. Relay MCP</h3>
+            <p>
+            Send shell commands to remote machines through an HTTP relay.
+            It is designed for agents, terminals and automation workflows
+            that need remote system access.
+            </p>
+        </div>
+    </div>
+
+    <div class="stack-card">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1400"
+        alt="Digital communication and connected technology">
+        <div class="stack-overlay">
+            <h3>02. AI Mail MCP</h3>
+            <p>
+            Explore email communication through an agent-friendly service.
+            It supports sending and receiving email through browsers,
+            mail clients, code and AI agents.
+            </p>
+        </div>
+    </div>
+
+    <div class="stack-card">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400"
+        alt="Analytics and digital information displayed on a computer">
+        <div class="stack-overlay">
+            <h3>03. Search MCP</h3>
+            <p>
+            Search the web through multiple independent engines,
+            combine results into a ranked list and retrieve readable
+            information that AI models can use.
+            </p>
+        </div>
+    </div>
+
+    <div class="stack-card">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400"
+        alt="Global network connectivity and digital infrastructure">
+        <div class="stack-overlay">
+            <h3>04. Domain Discovery and Geo IP</h3>
+            <p>
+            Access domain availability information and IP geolocation
+            lookups. These services can support research, technical
+            investigation and data-enrichment workflows.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="features">
+    <h2 class="section-title reveal">Why Explore Remotify?</h2>
+    <p class="section-intro reveal">
+    A connected collection of tools can make everyday technical work
+    easier to organize. Remotify offers several different services
+    that address common development and automation requirements.
+    </p>
+
+    <div class="features">
+        <div class="feature reveal">
+            <h3>Remote Execution</h3>
+            <p>
+            Work with remote command workflows through an HTTP relay
+            designed for compatible systems and tools.
+            </p>
+        </div>
+
+        <div class="feature reveal">
+            <h3>AI Integration</h3>
+            <p>
+            Explore MCP services that allow compatible AI assistants
+            to interact with useful external capabilities.
+            </p>
+        </div>
+
+        <div class="feature reveal">
+            <h3>Connected Services</h3>
+            <p>
+            Discover tools for email, web search, transcripts,
+            connectivity and domain-related information.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="conclusion">
+    <h2 class="reveal">Build Smarter Workflows</h2>
+    <p class="reveal">
+    Whether you are experimenting with AI agents, developing automation
+    systems or managing remote infrastructure, having access to connected
+    technical services can open up new possibilities. Remotify brings
+    these capabilities into an ecosystem worth exploring. Visit the
+    official website to discover its services, documentation and
+    available integrations.
+    </p>
+    <a href="https://remotify.run/" class="cta">Visit Remotify.run</a>
+</section>
+
+<footer>
+    © 2026 Remotify Article. All rights reserved.
+</footer>
+
+<script>
+// Custom cursor follow animation
+const cursor = document.querySelector('.cursor');
+const ring = document.querySelector('.cursor-ring');
+
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+});
+
+function animateCursor() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+
+    requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Cursor interaction
+document.querySelectorAll('a, .feature').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+        cursor.style.width = '28px';
+        cursor.style.height = '28px';
+    });
+
+    el.addEventListener('mouseleave', () => {
+        cursor.style.width = '18px';
+        cursor.style.height = '18px';
+    });
+});
+
+// Scroll reveal animation
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(el => {
+    observer.observe(el);
+});
+
+// Sticky image cards stacking effect
+const cards = document.querySelectorAll('.stack-card');
+
+window.addEventListener('scroll', () => {
+    cards.forEach((card, index) => {
+        const rect = card.getBoundingClientRect();
+
+        if (rect.top <= 80 && rect.bottom > 80) {
+            card.style.transform = `scale(${1 - index * 0.015})`;
+        }
+    });
+}, { passive: true });
+</script>
+
+</body>
+</html>
